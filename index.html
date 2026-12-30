@@ -1,12 +1,50 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-	<meta charset="utf-8" />
-	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-	<script src="https://cdn.jsdelivr.net/npm/p5@1.11.7/lib/p5.js"></script>
-	<script src="src/javascript/sketch.js"></script>
-	<link rel="stylesheet" type="text/css" href="src/styles/style.css">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Discrete Mandelbrot</title>
+  <meta name="description" content="A real-time, deep-zoom explorer of the z⁴ + c Multibrot, rendered as a discrete image: blocks, Bayer dithering, halftone, ASCII and quadtrees. Hear orbits, morph the formula, share any location." />
+  <meta name="theme-color" content="#000000" />
+  <meta property="og:title" content="Discrete Mandelbrot" />
+  <meta property="og:description" content="The z⁴ + c fractal as blocks, dots, glyphs and quadtrees. Zoom 10¹³ deep, hear orbits, share any location." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="src/assets/screenshots/original.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="src/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="src/styles/style.css" />
+  <script>
+    // Hide the interface before first paint for ?kiosk and ?ui=0 (captures, installations).
+    if (/[?&](kiosk|ui=0)/.test(location.search)) document.documentElement.classList.add('bare');
+  </script>
+  <script type="module" src="src/js/main.js"></script>
 </head>
 <body>
+  <div id="app">
+    <canvas id="view" role="img" aria-label="Interactive rendering of the Multibrot set z⁴ + c. Drag to pan, scroll to zoom, press ? for all controls."></canvas>
+    <canvas id="overlay" aria-hidden="true"></canvas>
+
+    <header id="title">
+      <h1>Discrete Mandelbrot</h1>
+      <p>Drag, scroll, pinch. Press <kbd>?</kbd> for everything else.</p>
+    </header>
+
+    <div id="hud" aria-live="off"></div>
+    <nav id="toolbar" aria-label="Tools"></nav>
+    <div id="toast" role="status" aria-live="polite"></div>
+
+    <dialog id="help" aria-labelledby="help-title">
+      <div class="help-head">
+        <h2 id="help-title">Controls</h2>
+        <button type="button" class="help-close" aria-label="Close">×</button>
+      </div>
+      <div class="help-body"></div>
+      <p class="help-foot">
+        Every view lives in the URL, so copy the address bar to share it.
+        Add <code>?kiosk</code> for an installation mode that hides the interface and tours on its own when idle.
+      </p>
+    </dialog>
+  </div>
+  <noscript>Discrete Mandelbrot needs JavaScript and WebGL2.</noscript>
 </body>
 </html>
